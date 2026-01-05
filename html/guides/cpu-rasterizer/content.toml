@@ -1,0 +1,24 @@
+title = "CPU Graphics Rasterizer"
+slug = "cpu-rasterizer"
+description = "A CPU based graphics rasterizer software. Draws lines, triangles, quads, and cubes in a 3D scene. It has a simple flying camera that can be controlled with WASD and mouse."
+created_at = 2026-01-03T05:45:00Z
+updated_at = 2026-01-03T05:45:00Z
+
+chapters = [
+    # INFO: Add the chapter titles here
+    { title = "Introduction", slug = "intro" },
+    { title = "Graphics Rasterizer", slug = "graphics-rasterizer" },
+]
+
+chapter_parts = [
+    # INFO: Add the chapter parts here, make sure to use the correct chapter title
+
+    # Introduction
+    { title = "Project Introduction", slug = "project-intro", chapter = "Introduction" },
+    { title = "Resources", slug = "resources", chapter = "Introduction" },
+    { title = "Initial Setup", slug = "initial-setup", chapter = "Introduction" },
+
+    # Graphics Rasterizer
+    { title = "What is a Graphics Rasterizer?", slug = "what-is-a-rasterizer", chapter = "Graphics Rasterizer" },
+    { title = "The Rasterizer", slug = "rasterizer", chapter = "Graphics Rasterizer" },
+]

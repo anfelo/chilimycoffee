@@ -175,6 +175,10 @@ pre {
   overflow: visible;
 }
 
+pre code {
+    overflow: auto;
+}
+
 [data-tooltip]:is(span) {
   border: none;
   cursor: pointer;
