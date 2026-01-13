@@ -8,6 +8,8 @@ chapters = [
     # INFO: Add the chapter titles here
     { title = "Introduction", slug = "intro" },
     { title = "Graphics Rasterizer", slug = "graphics-rasterizer" },
+    { title = "Going 3D", slug = "going-3d" },
+    { title = "Lighting", slug = "lighting" },
 ]
 
 chapter_parts = [
@@ -20,5 +22,17 @@ chapter_parts = [
 
     # Graphics Rasterizer
     { title = "What is a Graphics Rasterizer?", slug = "what-is-a-rasterizer", chapter = "Graphics Rasterizer" },
-    { title = "The Rasterizer", slug = "rasterizer", chapter = "Graphics Rasterizer" },
+    { title = "The Renderer", slug = "renderer", chapter = "Graphics Rasterizer" },
+    { title = "Drawing Lines", slug = "drawing-lines", chapter = "Graphics Rasterizer" },
+    { title = "Filling Triangles", slug = "filling-triangles", chapter = "Graphics Rasterizer" },
+
+    # Going 3D
+    { title = "Coordinate Spaces", slug = "coordinate-spaces", chapter = "Going 3D" },
+    { title = "Edge Functions", slug = "Edge Functions", chapter = "Going 3D" },
+    { title = "Barycentric Coordinates", slug = "barycentric-coordinates", chapter = "Going 3D" },
+    { title = "Drawing Cube", slug = "drawing-cube", chapter = "Going 3D" },
+    { title = "Depth Testing", slug = "depth-testing", chapter = "Going 3D" },
+
+    #Lighting
+    { title = "Simple Lighting", slug = "simple-lighting", chapter = "Lighting" },
 ]
