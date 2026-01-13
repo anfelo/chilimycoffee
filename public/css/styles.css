@@ -54,6 +54,15 @@ body {
   }
 }
 
+#theme-button {
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+#theme-button:hover {
+  color: var(--pico-primary-hover);
+}
+
 /* Auth Pages */
 
 @media (min-width: 768px) {
@@ -68,6 +77,41 @@ body {
 .guides-list-header {
   display: flex;
   justify-content: flex-end;
+}
+
+.guides-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .guides-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .guides-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .guides-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-card .guide-card-action {
+  margin-top: auto;
+  align-self: end;
 }
 
 /* Guide Page */
@@ -176,7 +220,7 @@ pre {
 }
 
 pre code {
-    overflow: auto;
+  overflow: auto;
 }
 
 [data-tooltip]:is(span) {

@@ -1,6 +1,34 @@
 document.addEventListener("DOMContentLoaded", function() {
     hljs.highlightAll();
 
+    const themeButton = document.getElementById("theme-button");
+    if (themeButton) {
+        themeButton.addEventListener('click', () => {
+            const currentTheme = localStorage.getItem('theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        });
+    }
+
+    function initTheme() {
+        const currentTheme = localStorage.getItem('theme');
+        setTheme(currentTheme);
+    }
+
+    function setTheme(theme) {
+        const themeIcon = theme === 'dark' ?
+            '<i class="fa-regular fa-sun"></i>' :
+            '<i class="fa-regular fa-moon"></i>';
+
+        localStorage.setItem('theme', theme);
+
+        document.documentElement.dataset.theme = theme;
+
+        themeButton.innerHTML = themeIcon;
+
+    }
+    initTheme();
+
     const flashMessages = document.querySelectorAll(".flash");
     const FLASH_DELAY = 3000;
     flashMessages.forEach((flash, i) => {

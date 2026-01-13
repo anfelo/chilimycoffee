@@ -10,14 +10,16 @@ chilimycoffee | guides list
         <p><b>Total:</b> {{.Total}}</p>
     </aside>
 
-    {{range $i, $guide := .Guides}}
-        <article>
-            <h5>{{$guide.Title}}</h5>
-            <p>
-                <small>{{$guide.Description}}</small>
-            </p>
-            <a href="/guides/{{$guide.Slug}}">Read more</a>
-        </article>
-    {{end}}
+    <section class="guides-list">
+        {{range $i, $guide := .Guides}}
+            <article class="guide-card">
+                <h5>{{$guide.Title}}</h5>
+                <p>
+                    <small>{{$guide.Description}}</small>
+                </p>
+                <a class="guide-card-action" href="/guides/{{$guide.Slug}}">Read more</a>
+            </article>
+        {{end}}
+    </section>
 </main>
 {{end}}
