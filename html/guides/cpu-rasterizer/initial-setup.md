@@ -162,6 +162,5 @@ When I run the `make` command, the executable named Rasterizer is added to the `
 Now that the platform layer is done I can move on to the core part of the project.
 
 ### Windows Platform Layer
+
 TODO
-
-

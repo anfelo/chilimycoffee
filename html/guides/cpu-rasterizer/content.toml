@@ -28,9 +28,11 @@ chapter_parts = [
 
     # Going 3D
     { title = "Coordinate Spaces", slug = "coordinate-spaces", chapter = "Going 3D" },
-    { title = "Edge Functions", slug = "Edge Functions", chapter = "Going 3D" },
-    { title = "Barycentric Coordinates", slug = "barycentric-coordinates", chapter = "Going 3D" },
-    { title = "Drawing Cube", slug = "drawing-cube", chapter = "Going 3D" },
+    { title = "Camera", slug = "camera", chapter = "Going 3D" },
+    { title = "Object Mesh", slug = "object-mesh", chapter = "Going 3D" },
+    { title = "Edge Functions", slug = "edge-functions", chapter = "Going 3D" },
+    { title = "Fragments", slug = "fragments", chapter = "Going 3D" },
+    { title = "Drawing Quad", slug = "drawing-quad", chapter = "Going 3D" },
     { title = "Depth Testing", slug = "depth-testing", chapter = "Going 3D" },
 
     #Lighting
