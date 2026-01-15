@@ -10,6 +10,7 @@ chapters = [
     { title = "Graphics Rasterizer", slug = "graphics-rasterizer" },
     { title = "Going 3D", slug = "going-3d" },
     { title = "Lighting", slug = "lighting" },
+    { title = "Performance", slug = "performance" },
 ]
 
 chapter_parts = [
@@ -25,6 +26,7 @@ chapter_parts = [
     { title = "The Renderer", slug = "renderer", chapter = "Graphics Rasterizer" },
     { title = "Drawing Lines", slug = "drawing-lines", chapter = "Graphics Rasterizer" },
     { title = "Filling Triangles", slug = "filling-triangles", chapter = "Graphics Rasterizer" },
+    { title = "Color Spaces", slug = "color-spaces", chapter = "Graphics Rasterizer" },
 
     # Going 3D
     { title = "Coordinate Spaces", slug = "coordinate-spaces", chapter = "Going 3D" },
@@ -35,6 +37,9 @@ chapter_parts = [
     { title = "Drawing Quad", slug = "drawing-quad", chapter = "Going 3D" },
     { title = "Depth Testing", slug = "depth-testing", chapter = "Going 3D" },
 
-    #Lighting
+    # Lighting
     { title = "Simple Lighting", slug = "simple-lighting", chapter = "Lighting" },
+
+    # Performance
+    { title = "Parallel Processing", slug = "parallel-processing", chapter = "Performance" },
 ]
