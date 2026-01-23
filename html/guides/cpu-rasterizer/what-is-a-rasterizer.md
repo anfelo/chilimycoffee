@@ -3,7 +3,7 @@
 With a rasterizer software I can convert shapes, represented by some vertices, into a fully colored object painted on the screen pixel by pixel.
 The important part here is that we build the shape pixel by pixel and give each of those a color.
 
-This process is done nowadays by the GPU (Graphics Processing Unit) and is the core of any graphics intesive programs like video games, or any real time rendering software.
+This process is done nowadays by the GPU (Graphics Processing Unit) and is the core of any graphics intensive programs like video games, or any real time rendering software.
 
 ### The Graphics Pipeline
 

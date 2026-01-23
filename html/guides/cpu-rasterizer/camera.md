@@ -1,6 +1,6 @@
 Previously, I described a simple view matrix that is fixed in one position. But I would like to make this a bit more interesting by introducing the `Camera` struct.
 
-The `Camera` is an entity that moves around the screen and it allows me to modify how the view looks. For example, how far objects look like. I have taken this camera out of [LearnOpenGL](https://learnopengl.com/)
+The `Camera` is an entity that moves around the screen and can rotate in 3 axes to view the scene. For example, how far objects look like. I have taken this camera out of [LearnOpenGL](https://learnopengl.com/)
 
 ```cpp
 struct Camera {
@@ -20,7 +20,7 @@ struct Camera {
 };
 ```
 
-I should be able to control this camera with the keyboard and mouse. Finally, I want to be able to get the view matrix of the camera at any point. This are the functions of this camera:
+I should be able to control this camera with the keyboard and mouse. Finally, I want to be able to get the view matrix of the camera at any point. These are the functions of this camera:
 
 ```cpp
 Camera Camera_Create(Vec3 position, Vec3 up, float yaw, float pitch);
@@ -70,7 +70,7 @@ float aspect = (float)r->width / r->height;
 Mat4 projection = Mat4_Perspective(DegToRadians(r->camera.zoom), aspect, 0.1f, 100.0f);
 ```
 
-I can now use the `Camera_GetViewMatrix` function to get the view matrix and transform the object.
+Now I can use the `Camera_GetViewMatrix` function to get the view matrix and transform the object.
 
 Here is the entire implementation of the camera:
 

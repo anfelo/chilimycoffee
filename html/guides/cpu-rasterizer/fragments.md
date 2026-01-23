@@ -1,7 +1,7 @@
 With the edge functions, I have now access to all the points inside of a triangle but there is something missing. The color
 of the pixel. Until now I have assumed that every pixel has the same color. The color has not been part of each pixel but a general information of the entire object. But this is not how objects work in real life. I want to be able to interpolate the colors inside of the triangle based of the colors of the vertices.
 
-I will first create a struct called a `Fragment`. A `Fragment` is almost the same as a pixel and it contains information of the coordinates in the screen, the color, the depth, and more. The name `Fragment` comes from OpenGL, this is how it is named there and I like for now.
+I will first create a struct called a `Fragment`. A `Fragment` is almost the same as a pixel and it contains information of the coordinates in the screen, the color, the depth, and more. The name `Fragment` comes from OpenGL, this is how it is named there.
 
 ```cpp
 struct Fragment {

@@ -38,7 +38,7 @@ model = Mat4_Scale(model, scale);
 model = Mat4_Translate(model, position);
 ```
 
-We start with an identity matrix that is returned by the `Mat4_Create` function. Then we apply first the rotation, then the scaling and then theposition to the matrix. I will not go into detail on how those functions work here. There are many resources that explain how these transformations with matrices work, like [learnopengl.com](https://learnopengl.com/).
+We start with an identity matrix that is returned by the `Mat4_Create` function. Then we apply first the rotation, then the scaling and then the position to the matrix. I will not go into detail on how those functions work here. There are many resources that explain how these transformations with matrices work, like [learnopengl.com](https://learnopengl.com/).
 
 Now that I have a model matrix, I can apply the transformation to each of the vertices:
 
@@ -66,7 +66,7 @@ Here I loop over all the vertices and evaluate 3 at a time to draw a full triang
 ### World to View Coordinates
 
 The next step is to transform from world coordinates into view coordinates. View coordinates are typically the camera coordinates.
-The camera is located in some point in the world and in looking towards a direction. This transformation moves the object in front of the camera.
+The camera is located at some point in the world and looking towards a direction. This transformation moves the object in front of the camera.
 
 First, I need a view matrix:
 
@@ -75,8 +75,8 @@ Mat4 view = Mat4_Create();
 view = Mat4_Translate(view, {0.0f, 0.0f, -3.0f});
 ```
 
-This is a simple view matrix. Later on I will implement a full camera object that can be moved around.
-Now I can transform the vertices.
+This is a simple view matrix. Later on I will implement a full camera object that can fly around with the keyboard.
+Now, I can transform the vertices.
 
 ```cpp
 // World -> View
@@ -89,7 +89,7 @@ v3 = Vec4_Transform(v3, view);
 
 The idea of the clip space is to remove/clip all the vertices that are not in the projection of the view/camera. There are 2 main types of projection, orthographic and perspective projection. I will not go into detail here about the differences of those. I will talk more about it when I introduce the camera.
 
-For now I just need a simple perpective matrix to clip my view:
+For now I just need a simple perspective matrix to clip my view:
 
 ```cpp
 float aspect = (float)r->width / r->height;

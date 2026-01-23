@@ -29,13 +29,13 @@ ColorRGBA Renderer_CalculateFragmentLighting(Renderer *r, Fragment frag) {
 
 For now the function only returns the same color of the fragment.
 
-The lighting model that I want to implement is called [Phong lighting model](https://en.wikipedia.org/wiki/Phong_reflection_model) and the idea is to combine 3 steps of light. The ambient, the diffuse and the specualar reflection. This can be visualized in the following image:
+The lighting model that I want to implement is called [Phong lighting model](https://en.wikipedia.org/wiki/Phong_reflection_model) and the idea is to combine 3 steps of light. The ambient, the diffuse and the specular reflection. This can be visualized in the following image:
 
 <img src="https://fly.storage.tigris.dev/cmc-bucket/images/phong_shading_model.png" alt="An example of the phong shading model" width="600" />
 
 ### Ambient Light
 
-The first type of light that I want to add is **Ambient Lighting**. This type of light is comes from every direction and illuminates the scene equally.
+The first type of light that I want to add is **Ambient Lighting**. This type of light comes from every direction and illuminates the scene equally.
 
 ```cpp
 ColorRGBA Renderer_CalculateFragmentLighting(Renderer *r, Fragment frag) {
@@ -162,9 +162,9 @@ for (int i = 0; i < length * size; i += (size * 3)) {
     ...
 
     Triangle triangle = {
-        .v0 = Vertex{Vec3{v1.x, v1.y, v1.z}, v1N, v1Color},
-        .v1 = Vertex{Vec3{v2.x, v2.y, v2.z}, v2N, v2Color},
-        .v2 = Vertex{Vec3{v3.x, v3.y, v3.z}, v3N, v3Color},
+        .v1 = Vertex{Vec3{v1.x, v1.y, v1.z}, v1N, v1Color},
+        .v2 = Vertex{Vec3{v2.x, v2.y, v2.z}, v2N, v2Color},
+        .v3 = Vertex{Vec3{v3.x, v3.y, v3.z}, v3N, v3Color},
         ...
     };
 
@@ -180,22 +180,22 @@ Fragment TriangleInterpolatePoint(Triangle triangle, float b0, float b1,
     Fragment frag;
 
     // Perspective-correct interpolation
-    float invZ0 = 1.0f / triangle.v0.coords.z;
-    float invZ1 = 1.0f / triangle.v1.coords.z;
-    float invZ2 = 1.0f / triangle.v2.coords.z;
+    float invZ0 = 1.0f / triangle.v1.coords.z;
+    float invZ1 = 1.0f / triangle.v2.coords.z;
+    float invZ2 = 1.0f / triangle.v3.coords.z;
 
     ...
 
     // Frag Normals
     frag.normal.x =
-        (b0 * triangle.v0.normal.x * invZ0 + b1 * triangle.v1.normal.x * invZ1 +
-         b2 * triangle.v2.normal.x * invZ2) * z;
+        (b0 * triangle.v1.normal.x * invZ0 + b1 * triangle.v2.normal.x * invZ1 +
+         b2 * triangle.v3.normal.x * invZ2) * z;
     frag.normal.y =
-        (b0 * triangle.v0.normal.y * invZ0 + b1 * triangle.v1.normal.y * invZ1 +
-         b2 * triangle.v2.normal.y * invZ2) * z;
+        (b0 * triangle.v1.normal.y * invZ0 + b1 * triangle.v2.normal.y * invZ1 +
+         b2 * triangle.v3.normal.y * invZ2) * z;
     frag.normal.z =
-        (b0 * triangle.v0.normal.z * invZ0 + b1 * triangle.v1.normal.z * invZ1 +
-         b2 * triangle.v2.normal.z * invZ2) * z;
+        (b0 * triangle.v1.normal.z * invZ0 + b1 * triangle.v2.normal.z * invZ1 +
+         b2 * triangle.v3.normal.z * invZ2) * z;
 
     frag.normal = Vec3_Normalize(frag.normal);
 
@@ -233,7 +233,7 @@ ColorRGBA Renderer_CalculateFragmentLighting(Renderer *r, Fragment frag) {
 }
 ```
 
-Here, each fragment will get a different color based on their position and how are they facing the light.
+Here, each fragment will get a different color based on their position and how they face the light.
 
 <img src="https://fly.storage.tigris.dev/cmc-bucket/images/cube_diffuse_light.png" alt="A 3D cube with ambient and diffuse lighting" width="600" />
 

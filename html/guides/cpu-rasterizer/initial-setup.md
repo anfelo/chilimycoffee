@@ -1,4 +1,4 @@
-For this project I have chosen C++ (C with classes flavour) as the language just because I want
+For this project I have chosen C++ (C with classes flavor) as the language just because I want
 to get more comfortable with this language but I could have gone with something different.
 
 First thing first. I need a platform layer that allows me to render a window and gives me a buffer that is
@@ -128,7 +128,7 @@ int main() {
 The previous snippet creates a window using Objective-C and the Cocoa Framework.
 
 I don't have too much knowledge building MacOS applications but this should get me started.
-The code creates an 800x600px window and has a tick function that I can use to render my
+The code creates an 800x600 pixels window and has a tick function that I can use to render my
 objects.
 
 Now I just need to compile and run the executable created. For this I have created a simple

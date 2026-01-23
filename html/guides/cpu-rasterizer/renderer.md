@@ -12,7 +12,7 @@ struct Renderer {
 };
 ```
 
-I have also added a `pixelScale` property to and a `width` and `height` to be able to change the size of each pixel. This turns out to be quite handy as I don't want to renderer too many pixels at the beginning and helps me debugging problems with each pixel value.
+I have also added a `pixelScale` property too and a `width` and `height` to be able to change the size of each pixel. This turns out to be quite handy as I don't want to renderer too many pixels at the beginning and helps me debugging problems with each pixel value.
 
 ### Creating a Renderer
 
@@ -23,15 +23,17 @@ Renderer Renderer_Create(int w, int h, int pixelScale = 1);
 void Renderer_Destroy(Renderer *r);
 ```
 
-Here is the implemetation of these functions:
+Here is the implementation of these functions:
 
 ```cpp
 Renderer Renderer_Create(int w, int h, int pixelScale) {
-    Renderer r = {.width = w,
-                  .height = h,
-                  .windowWidth = w * pixelScale,
-                  .windowHeight = h * pixelScale,
-                  .pixelScale = pixelScale};
+    Renderer r = {
+        .width = w,
+        .height = h,
+        .windowWidth = w * pixelScale,
+        .windowHeight = h * pixelScale,
+        .pixelScale = pixelScale,
+    };
 
     r.pixels = new uint32_t[w * h];
     r.ready = true;
@@ -48,20 +50,20 @@ void Renderer_Destroy(Renderer *r) {
 }
 ```
 
-In the `Renderer_Create` function, we allocate the necessary space for the pixels that we need and return an instace of the `Renderer`. This instance will be used from the platform layer to call all the functions of the renderer.
+In the `Renderer_Create` function, I allocate the necessary space for the pixels that is needed and return an instance of the `Renderer`. This instance will be used from the platform layer to call all the functions of the renderer.
 
 ### Painting Pixels
 
-Now that I have a renderer entity, I can add some more functions that allow me to update the pixels of the screen. I want to modify pixel by pixel and also I want to have a way to clear the entire scree.
+Now that I have a renderer entity, I can add some more functions that allow me to update the pixels of the screen. I want to modify pixel by pixel and also I want to have a way to clear the entire screen.
 
 ```cpp
 void Renderer_ClearBackground(Renderer *r, uint32_t color = 0xFF000000);
 void Renderer_SetPixel(Renderer *r, int x, int y, float z, uint32_t color);
 ```
 
-The `Renderer_ClearBackground` function just sets the passed color to all the pixels of the screen, effectively overriding the previous values.
+The `Renderer_ClearBackground` function just sets the color to all the pixels of the screen, effectively overriding the previous values.
 
-The `Renderer_SetPixel` also accepts a `z` value that I will use later on to do some [depth testing](https://learnopengl.com/Advanced-OpenGL/Depth-testing) to render only the vertices that are closer to the camera.
+The `Renderer_SetPixel` also accepts a `z` value that will used later on to do some [depth testing](https://learnopengl.com/Advanced-OpenGL/Depth-testing) to render only the vertices that are closer to the camera.
 
 Here is the implementation:
 

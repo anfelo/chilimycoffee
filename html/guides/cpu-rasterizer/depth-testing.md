@@ -6,7 +6,7 @@ I will fix this with a simple depth test buffer.
 The depth buffer is a buffer similar to the pixel buffer but its only purpose is to store the z value of the fragment that is the closest to the camera/view.
 
 Every time that I want to draw a fragment/pixel, I check if the current fragment's z value is closer to the view (smaller z). If it does
-not pass the test, the fragment is discarted. Otherwise, the fragment is painted and the depth buffer in that coordinate is updated.
+not pass the test, the fragment is discarded. Otherwise, the fragment is painted and the depth buffer in that coordinate is updated.
 
 ```cpp
 struct Renderer {

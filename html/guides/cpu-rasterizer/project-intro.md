@@ -1,7 +1,7 @@
-This project is the first part of my Graphics Programming self-taught master program. Where I learn all the basics on computer graphics.
+This project is the first part of my Graphics Programming self-taught master program where I learn all the basics on computer graphics.
 
-The first project is to build a CPU-based rasterizer software from scratch to learn what GPU APIs are doing under-the-hood to render pixels
-in a performant manner. With this project I want to solidify my knowledge of coordinate transformations, and triangle rendering algorithms.
+The first project consists on building a CPU-based rasterizer software from scratch to learn what GPU APIs are doing under-the-hood to render pixels
+with optimal performance. With this project I want to solidify my knowledge of coordinate transformations, and triangle rendering algorithms.
 I also want to expand my knowledge on color theory and simple vertex shading.
 
 ## Objective
@@ -15,7 +15,7 @@ Build a CPU-based rasterizer from scratch (no GPU APIs). Implement:
 - Basic vertex transformations
 - Simple Flat Shading, Gouraud Shading (per-vertex shading), Per-pixel shading
 - Edge Functions & Barycentric Coordinates (Rasterization method)
-- Color theory (RGB, HSV, gamma correction)
-- Quaternions for rotation
+- Color theory (RGB, HSV, gamma correction - sRGB)
+- [Optional] Quaternions for rotation
 
 **Deliverable:** Render a rotating 3D cube with proper depth sorting.

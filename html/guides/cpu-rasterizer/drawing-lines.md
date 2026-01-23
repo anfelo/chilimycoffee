@@ -1,4 +1,4 @@
-Now that I have a renderer I want to start drawing things to the screen.
+Now that I have a renderer I want to start drawing things on the screen.
 
 The most basic thing I can think of rendering is 1 pixel, but this wouldn't be to interesting. So the next thing to render would be a line between 2 points in the screen.
 
@@ -30,7 +30,7 @@ For the implementation I will explore a very famous algorithm.
 
 The [Bresenham's line algorithm](https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm) algorithm determines the points in between 2 points that approximate to a straight line. It is very efficient as it uses only integer addition, subtraction, and bit shifting.
 
-This algorithm uses an incremental error approach. It chooses an axis to iterate from one point to the other and then it picks a possible increment on the opposite axis and checks if it meets the error threshold.
+This algorithm uses an incremental error approach. It chooses an axis to iterate from and then it picks a possible increment on the opposite axis and checks if it meets the error threshold.
 
 This is an example and pseudo-code. Imagine drawing a line from `(0,1)` to `(6,4)`.
 
@@ -55,7 +55,7 @@ plotLine(x0, y0, x1, y1)
         end if
 ```
 
-I leave the derivation of the error value `D` formula out of the scope from this guide. I used the wikipedia article to undertand how it works and derive my implementation.
+I leave the derivation of the error value `D` formula out of the scope from this guide. I used the wikipedia's article to underhand how it works and derive my implementation.
 
 Now, I can finally draw a line:
 
@@ -91,7 +91,7 @@ void Renderer_DrawLine(
 }
 ```
 
-Now I just need to call this function with two points in the screen.
+Next, I just need to call this function with two points in the screen.
 
 ```cpp
 Vec2 p1 = {80.0f, 80.0f};
@@ -203,6 +203,6 @@ Renderer_DrawLine(&renderer, p2, p3, color);
 Renderer_DrawLine(&renderer, p3, p1, color);
 ```
 
-<img src="https://fly.storage.tigris.dev/cmc-bucket/images/red_triangle.png" alt="A red triangle drawn in the screen" width="600" />
+<img src="https://fly.storage.tigris.dev/cmc-bucket/images/red_triangle_outline.png" alt="A red triangle outline drawn in the screen" width="600" />
 
-Now I can go on to fill the triangle in the next article.
+Now, I can go on to fill the triangle in the next article.

@@ -19,7 +19,7 @@ E(x,y) = (x-X) dY- (y-Y) dX
 
 This function has an interesting property, all points to the left produce a negative value, the points to the right produce a positive value and the points on the line produce a Zero value.
 
-This is very useful because I can test a specific point by the three edge functions that represent a triangle and if all the results are positive or all the results are negative, I can be sure that the point is inside the triangle and I can draw the pixel.
+This is very useful because I can test a specific point against the three edge functions that represent a triangle and if all the results are positive or all the results are negative, I can be sure that the point is inside the triangle and I can draw the pixel.
 
 This alone is already a big performance improvement because we do not have to build the triangle edges to rasterize it. We just need to find a clever way to go over all the points that are inside the triangle only once.
 One way is to simply create a rectangle using the max x and y and min x and y values of the triangle. This ensures that all the points inside that rectangle area cover the triangle.
@@ -40,7 +40,7 @@ The next step is to go over each of the triangles that compose my object and ras
 
 ```cpp
 struct Triangle {
-    Vertex v0, v1, v2;
+    Vertex v1, v2, v3;
     Vec2 min, max;
 };
 ```
@@ -68,9 +68,9 @@ Vec2 vMax = {
 };
 
 Triangle triangle = {
-    .v0 = Vertex{Vec3{v1.x, v1.y, v1.z}, v1Norm, v1Color},
-    .v1 = Vertex{Vec3{v2.x, v2.y, v2.z}, v2Norm, v2Color},
-    .v2 = Vertex{Vec3{v3.x, v3.y, v3.z}, v3Norm, v3Color},
+    .v1 = Vertex{Vec3{v1.x, v1.y, v1.z}, v1Norm, v1Color},
+    .v2 = Vertex{Vec3{v2.x, v2.y, v2.z}, v2Norm, v2Color},
+    .v3 = Vertex{Vec3{v3.x, v3.y, v3.z}, v3Norm, v3Color},
     .min = vMin,
     .max = vMax,
     .area =

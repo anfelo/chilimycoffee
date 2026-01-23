@@ -1,15 +1,12 @@
-I have a way to get all the pixels of the edges that form a triangle using only
-3 vertices. I want to fill that triangle with a color now.
+I have a way to get all the pixels of the edges that form a triangle using only 3 vertices. I want to fill that triangle with a color now.
 
 To achieve this I can use a type of algorithm called [scanline rendering](https://en.wikipedia.org/wiki/Scanline_rendering) to draw row by row inside of the triangle area.
 
 ### Scanline Rendering
 
-The scanline algorithm goes row by row in the triangle, rendering pixel by pixel. I need
-to first sort all the pixels from the edges of the triangle by the `y` axis. Then I need to render
-all the pixels in between the edge pixels for the current `y` value.
+The scanline algorithm goes row by row in the triangle, rendering pixel by pixel. I need to first sort all the pixels from the edges of the triangle by the `y` axis. Then I need to render all the pixels in between the edge pixels for the current `y` value.
 
-I will need to keep track of all the points drawned when drawing the edge lines of the triangle. I will first create a convenient function that draws a triangle. Here I can create a list of points and fill it up will all the edge points.
+I will need to keep track of all the points rendered when drawing the edge lines of the triangle. I will first create a convenient function that draws a triangle. Here I can create a list of points and fill it up will all the edge points.
 
 ```cpp
 void Renderer_DrawTriangle(Renderer *r, Vec2 vertices[3], uint32_t color) {
@@ -70,7 +67,7 @@ void Renderer_DrawLineHorizontal(Renderer *r, std::vector<Vec2> *points,
 }
 ```
 
-Now I can run the scanline algorithm with the edge points, first sorting them by their `y` axis:
+Now, I can run the scanline algorithm with the edge points, first sorting them by their `y` axis:
 
 ```cpp
 void Renderer_FillTriangle(Renderer *r, std::vector<Vec2> *points,
