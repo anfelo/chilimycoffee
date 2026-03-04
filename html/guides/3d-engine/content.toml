@@ -7,6 +7,10 @@ updated_at = 2026-02-02T05:44:00Z
 chapters = [
     # INFO: Add the chapter titles here
     { title = "Introduction", slug = "intro" },
+    { title = "Renderer", slug = "renderer" },
+    { title = "Model Loader", slug = "model-loader" },
+    { title = "Advanced Topics", slug = "advanced-topics" },
+    { title = "Next Steps", slug = "next-steps" },
 ]
 
 chapter_parts = [
@@ -16,4 +20,28 @@ chapter_parts = [
     { title = "Project Introduction", slug = "project-intro", chapter = "Introduction" },
     { title = "Resources", slug = "resources", chapter = "Introduction" },
     { title = "Initial Setup", slug = "initial-setup", chapter = "Introduction" },
+
+    # Renderer
+    { title = "Renderer Overview", slug = "renderer-overview", chapter = "Renderer" },
+    { title = "Scene & Objects", slug = "scene-objects", chapter = "Renderer" },
+    { title = "Draw Meshes", slug = "draw-meshes", chapter = "Renderer" },
+    { title = "Flying Camera", slug = "flying-camera", chapter = "Renderer" },
+    { title = "Lights On", slug = "lights-on", chapter = "Renderer" },
+    { title = "Adding Textures", slug = "adding-textures", chapter = "Renderer" },
+
+    # Model Loader
+    { title = "Model Overview", slug = "model-overview", chapter = "Model Loader" },
+    { title = "Draw Model", slug = "draw-model", chapter = "Model Loader" },
+
+    # Advanced Topics
+    { title = "Depth Testing", slug = "depth-testing", chapter = "Advanced Topics" },
+    { title = "Stencil Testing", slug = "stencil-testing", chapter = "Advanced Topics" },
+    { title = "Face Culling", slug = "face-culling", chapter = "Advanced Topics" },
+    { title = "Blending", slug = "blending", chapter = "Advanced Topics" },
+    { title = "Framebuffer & Postprocessing", slug = "framebuffer-postprocessing", chapter = "Advanced Topics" },
+    { title = "Cubemaps & Skybox", slug = "cubemaps-skybox", chapter = "Advanced Topics" },
+    { title = "Instance Rendering", slug = "instance-rendering", chapter = "Advanced Topics" },
+
+    # Next Steps
+    { title = "What is next?", slug = "now-what", chapter = "Next Steps" },
 ]
