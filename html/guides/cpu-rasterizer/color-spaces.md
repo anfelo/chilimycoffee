@@ -1,16 +1,16 @@
-Until now, I have been using a Hexadecimal value (expressed as a `uint32_t`) for the color. Which is fine, and is the value that will be set on the framebuffer/pixelbuffer and will be rendered at the end. This is not nice to work with, specially when we want to manipulate it or add some shading.
+Until now, we have been using a Hexadecimal value (expressed as a `uint32_t`) for the color. Which is fine, and is the value that will be set on the framebuffer/pixelbuffer and will be rendered at the end. This is not nice to work with, specially when we want to manipulate it or add some shading.
 
-I want to explore here some other ways to represent colors that make it easier to work with.
+We want to explore here some other ways to represent colors that make it easier to work with.
 
 ### RGB
 
-RGB stands for `Red`, `Green`, and `Blue`. Every color can be represented by those 3 primary colors. I also add a fourth value, the `Alpha` which describes the opacity of the color.
+RGB stands for `Red`, `Green`, and `Blue`. Every color can be represented by those 3 primary colors. We also add a fourth value, the `Alpha` which describes the opacity of the color.
 
 <img src="https://fly.storage.tigris.dev/cmc-bucket/images/rgb_diagram.png" alt="A diagram of the RGB color representation" width="600" />
 
 Each value goes from `0` to `255` where `0` means the value is not present and `255` means that the color is at it's maximum amount. For the `Alpha` value, `0` means that the color is completely transparent and `255` means it is fully opaque.
 
-I like to convert this value to an even easier value to work with. A value from `0` to `1` makes calculations simpler. This new representation is the fractional amount of a value or the percentage of the value. Note that the color white is represented with `{1.0f, 1.0f, 1.0f}` and the value black is represented with `{0.0f, 0.0f, 0.0f}`.
+We like to convert this value to an even easier value to work with. A value from `0` to `1` makes calculations simpler. This new representation is the fractional amount of a value or the percentage of the value. Note that the color white is represented with `{1.0f, 1.0f, 1.0f}` and the value black is represented with `{0.0f, 0.0f, 0.0f}`.
 
 ```cpp
 struct ColorRGBA {
@@ -21,7 +21,7 @@ struct ColorRGBA {
 };
 ```
 
-The `Renderer_SetPixel(Renderer *r, int x, int y, float z, uint32_t color)` accepts an integer number for the color value. This means that I have to convert from the RGBA color to the `uint32_t` color.
+The `Renderer_SetPixel(Renderer *r, int x, int y, float z, uint32_t color)` accepts an integer number for the color value. This means that we have to convert from the RGBA color to the `uint32_t` color.
 
 ```cpp
 uint32_t ColorRGBAToInt(ColorRGBA color) {
@@ -38,7 +38,7 @@ uint32_t ColorRGBAToInt(ColorRGBA color) {
 
 Standard RGB or [sRGB](https://en.wikipedia.org/wiki/SRGB) is a specific color space that defines the precise shades of red, green, and blue to use. This color space standardizes the color that will be displayed on the different screens/devices.
 
-I can convert to sRGB by applying the following formula:
+We can convert to sRGB by applying the following formula:
 
 ```cpp
 float LinearToSRGB(float linear) {
@@ -80,7 +80,7 @@ ColorRGBA ColorToLinear(ColorRGBA sRGB) {
 }
 ```
 
-I will do all the color math (blending, lighting calculations) in linear space, and then convert to sRGB only when writing to the framebuffer.
+We will do all the color math (blending, lighting calculations) in linear space, and then convert to sRGB only when writing to the framebuffer.
 
 ### HSL
 
@@ -88,4 +88,4 @@ Just like RGB, HSL is another way to represent colors but it is more intuitive f
 
 <img src="https://fly.storage.tigris.dev/cmc-bucket/images/hsl_diagram.png" alt="A diagram of the HSL color representation" width="600" />
 
-There are more color representations that I will not cover in this guide. In this guide I will only use RGBA colors and play around with sRGB color space.
+There are more color representations that we will not cover in this guide. In this guide we will only use RGBA colors and play around with sRGB color space.

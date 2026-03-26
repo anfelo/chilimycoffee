@@ -1,12 +1,12 @@
-I have a way to get all the pixels of the edges that form a triangle using only 3 vertices. I want to fill that triangle with a color now.
+We have a way to get all the pixels of the edges that form a triangle using only 3 vertices. We want to fill that triangle with a color now.
 
-To achieve this I can use a type of algorithm called [scanline rendering](https://en.wikipedia.org/wiki/Scanline_rendering) to draw row by row inside of the triangle area.
+To achieve this we can use a type of algorithm called [scanline rendering](https://en.wikipedia.org/wiki/Scanline_rendering) to draw row by row inside of the triangle area.
 
 ### Scanline Rendering
 
-The scanline algorithm goes row by row in the triangle, rendering pixel by pixel. I need to first sort all the pixels from the edges of the triangle by the `y` axis. Then I need to render all the pixels in between the edge pixels for the current `y` value.
+The scanline algorithm goes row by row in the triangle, rendering pixel by pixel. We need to first sort all the pixels from the edges of the triangle by the `y` axis. Then we need to render all the pixels in between the edge pixels for the current `y` value.
 
-I will need to keep track of all the points rendered when drawing the edge lines of the triangle. I will first create a convenient function that draws a triangle. Here I can create a list of points and fill it up will all the edge points.
+We will need to keep track of all the points rendered when drawing the edge lines of the triangle. We will first create a convenient function that draws a triangle. Here we can create a list of points and fill it up will all the edge points.
 
 ```cpp
 void Renderer_DrawTriangle(Renderer *r, Vec2 vertices[3], uint32_t color) {
@@ -67,7 +67,7 @@ void Renderer_DrawLineHorizontal(Renderer *r, std::vector<Vec2> *points,
 }
 ```
 
-Now, I can run the scanline algorithm with the edge points, first sorting them by their `y` axis:
+Now, we can run the scanline algorithm with the edge points, first sorting them by their `y` axis:
 
 ```cpp
 void Renderer_FillTriangle(Renderer *r, std::vector<Vec2> *points,
@@ -105,7 +105,7 @@ void Renderer_FillTriangle(Renderer *r, std::vector<Vec2> *points,
 }
 ```
 
-Running the program I get a nice filled triangle. I have to first call the new function to draw a triangle.
+Running the program we get a nice filled triangle. We have to first call the new function to draw a triangle.
 
 ```cpp
 uint32_t color = 0xFF0000;
@@ -120,6 +120,6 @@ Renderer_DrawTriangle(&gRenderer, vertices, color);
 
 <img src="https://fly.storage.tigris.dev/cmc-bucket/images/red_triangle.png" alt="Red filled triangle" width="600" />
 
-Drawing 2D objects like this triangle is quite simple. I could expand this program to interpolate the color and also add transformations to move the triangle in real-time. But right now I should move forward to the next part of this problem.
+Drawing 2D objects like this triangle is quite simple. We could expand this program to interpolate the color and also add transformations to move the triangle in real-time. But right now we should move forward to the next part of this problem.
 
 It's now time to go further and render 3D objects. This is where the real challenge begins.

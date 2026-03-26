@@ -1,8 +1,8 @@
-This project is the first part of my Graphics Programming self-taught master program where I learn all the basics on computer graphics.
+This project is the first part of our Graphics Programming self-taught master program where we learn all the basics on computer graphics.
 
 The first project consists on building a CPU-based rasterizer software from scratch to learn what GPU APIs are doing under-the-hood to render pixels
-with optimal performance. With this project I want to solidify my knowledge of coordinate transformations, and triangle rendering algorithms.
-I also want to expand my knowledge on color theory and simple vertex shading.
+with optimal performance. With this project we want to solidify our knowledge of coordinate transformations, and triangle rendering algorithms.
+We also want to expand our knowledge on color theory and simple vertex shading.
 
 ## Objective
 

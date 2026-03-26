@@ -1,8 +1,8 @@
 Right now the 3D object looks very boring and it is also a bit difficult to see the different faces of the cube because there is no visual difference between fragments that are in the front and others that are a bit further from the camera.
 
-I will add light to the scene and affect the color of each fragment depending on how they are facing the camera and the light.
+We will add light to the scene and affect the color of each fragment depending on how they are facing the camera and the light.
 
-First, I need to process the fragment's color to add lighting before it is rendered:
+First, we need to process the fragment's color to add lighting before it is rendered:
 
 ```cpp
 ColorRGBA fragColor = Renderer_CalculateFragmentLighting(r, frag);
@@ -11,7 +11,7 @@ frag.color = fragColor;
 // Render Fragment
 ```
 
-I have created a function called `Renderer_CalculateFragmentLighting` that allows me to calculate a new color for each fragment.
+We have created a function called `Renderer_CalculateFragmentLighting` that allows us to calculate a new color for each fragment.
 
 ```cpp
 ColorRGBA Renderer_CalculateFragmentLighting(Renderer *r, Fragment frag) {
@@ -29,13 +29,13 @@ ColorRGBA Renderer_CalculateFragmentLighting(Renderer *r, Fragment frag) {
 
 For now the function only returns the same color of the fragment.
 
-The lighting model that I want to implement is called [Phong lighting model](https://en.wikipedia.org/wiki/Phong_reflection_model) and the idea is to combine 3 steps of light. The ambient, the diffuse and the specular reflection. This can be visualized in the following image:
+The lighting model that we want to implement is called [Phong lighting model](https://en.wikipedia.org/wiki/Phong_reflection_model) and the idea is to combine 3 steps of light. The ambient, the diffuse and the specular reflection. This can be visualized in the following image:
 
 <img src="https://fly.storage.tigris.dev/cmc-bucket/images/phong_shading_model.png" alt="An example of the phong shading model" width="600" />
 
 ### Ambient Light
 
-The first type of light that I want to add is **Ambient Lighting**. This type of light comes from every direction and illuminates the scene equally.
+The first type of light that we want to add is **Ambient Lighting**. This type of light comes from every direction and illuminates the scene equally.
 
 ```cpp
 ColorRGBA Renderer_CalculateFragmentLighting(Renderer *r, Fragment frag) {
@@ -57,15 +57,15 @@ ColorRGBA Renderer_CalculateFragmentLighting(Renderer *r, Fragment frag) {
 
 <img src="https://fly.storage.tigris.dev/cmc-bucket/images/cube_ambient_light.png" alt="A 3D cube with ambient lighting" width="600" />
 
-Right now the scene looks quite dark. This is because I set a low value for the `ambientStrength`.
+Right now the scene looks quite dark. This is because we set a low value for the `ambientStrength`.
 
 ### Diffuse Light
 
-The next type of light that I want to add is diffuse lighting. This type of lighting has a direction and will illuminate the fragments that are facing the light by some factor.
+The next type of light that we want to add is diffuse lighting. This type of lighting has a direction and will illuminate the fragments that are facing the light by some factor.
 
-Before I can add this type of light, I need to add more information to the fragments. I will add the normal vectors. This vectors are unit length vectors that determine which is the front of a fragment. I like to think of them as the face of the fragment.
+Before we can add this type of light, we need to add more information to the fragments. We will add the normal vectors. These vectors are unit length vectors that determine which is the front of a fragment. We like to think of them as the face of the fragment.
 
-First I will add the normals to each of the vertices:
+First we will add the normals to each of the vertices:
 
 ```cpp
 CubeMesh CreateCubeMesh() {
@@ -172,7 +172,7 @@ for (int i = 0; i < length * size; i += (size * 3)) {
 }
 ```
 
-Now, when interpolating the fragments, I need to also interpolate the normal of the new fragment. This can be done similar to how it is done with the color:
+Now, when interpolating the fragments, we need to also interpolate the normal of the new fragment. This can be done similar to how it is done with the color:
 
 ```cpp
 Fragment TriangleInterpolatePoint(Triangle triangle, float b0, float b1,
@@ -203,7 +203,7 @@ Fragment TriangleInterpolatePoint(Triangle triangle, float b0, float b1,
 }
 ```
 
-Finally, I can calculate the diffuse lighting. I will assume that the source of light is positioned at `{80.0f, 50.0f, 50.0f}`:
+Finally, we can calculate the diffuse lighting. We will assume that the source of light is positioned at `{80.0f, 50.0f, 50.0f}`:
 
 ```cpp
 ColorRGBA Renderer_CalculateFragmentLighting(Renderer *r, Fragment frag) {
@@ -237,7 +237,7 @@ Here, each fragment will get a different color based on their position and how t
 
 <img src="https://fly.storage.tigris.dev/cmc-bucket/images/cube_diffuse_light.png" alt="A 3D cube with ambient and diffuse lighting" width="600" />
 
-This already starts to look a bit more realistic. But there is a small improvement that I can add to give a nice reflection of the light source to the camera on the face of the cube. This is done with Specular lighting.
+This already starts to look a bit more realistic. But there is a small improvement that we can add to give a nice reflection of the light source to the camera on the face of the cube. This is done with Specular lighting.
 
 ### Specular Light
 

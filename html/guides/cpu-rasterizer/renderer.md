@@ -1,6 +1,6 @@
-The first thing I want to do here is to create a `Renderer` struct that will hold the context of the current renderer used for the rasterization.
+The first thing we want to do here is to create a `Renderer` struct that will hold the context of the current renderer used for the rasterization.
 
-For now I need to specify the width and height of the window. I will also need to keep a pointer of the pixels of the screen. These pixels are just color values represented by a `uint32_t`.
+For now we need to specify the width and height of the window. We will also need to keep a pointer of the pixels of the screen. These pixels are just color values represented by a `uint32_t`.
 
 ```cpp
 struct Renderer {
@@ -12,11 +12,11 @@ struct Renderer {
 };
 ```
 
-I have also added a `pixelScale` property too and a `width` and `height` to be able to change the size of each pixel. This turns out to be quite handy as I don't want to renderer too many pixels at the beginning and helps me debugging problems with each pixel value.
+We have also added a `pixelScale` property too and a `width` and `height` to be able to change the size of each pixel. This turns out to be quite handy as we don't want to render too many pixels at the beginning and helps us debugging problems with each pixel value.
 
 ### Creating a Renderer
 
-To create and start using the renderer, first I need to specify a couple of functions. These will help me to create a renderer instance, destroy it and take care of any allocations, and set the value of the pixels. I also need a way to clear the entire screen.
+To create and start using the renderer, first we need to specify a couple of functions. These will help us to create a renderer instance, destroy it and take care of any allocations, and set the value of the pixels. We also need a way to clear the entire screen.
 
 ```cpp
 Renderer Renderer_Create(int w, int h, int pixelScale = 1);
@@ -50,11 +50,11 @@ void Renderer_Destroy(Renderer *r) {
 }
 ```
 
-In the `Renderer_Create` function, I allocate the necessary space for the pixels that is needed and return an instance of the `Renderer`. This instance will be used from the platform layer to call all the functions of the renderer.
+In the `Renderer_Create` function, we allocate the necessary space for the pixels that is needed and return an instance of the `Renderer`. This instance will be used from the platform layer to call all the functions of the renderer.
 
 ### Painting Pixels
 
-Now that I have a renderer entity, I can add some more functions that allow me to update the pixels of the screen. I want to modify pixel by pixel and also I want to have a way to clear the entire screen.
+Now that we have a renderer entity, we can add some more functions that allow us to update the pixels of the screen. We want to modify pixel by pixel and also we want to have a way to clear the entire screen.
 
 ```cpp
 void Renderer_ClearBackground(Renderer *r, uint32_t color = 0xFF000000);
@@ -96,7 +96,7 @@ The `Renderer_SetPixel` function checks that the coordinates are inside the rend
 
 ### Using the Renderer
 
-Now I need to use this functions in the platform layer. In the tick function I should be able to call the `Renderer_ClearBackground` function at the beginning, to start with a blank canvas.
+Now we need to use this functions in the platform layer. In the tick function we should be able to call the `Renderer_ClearBackground` function at the beginning, to start with a blank canvas.
 
 ```objectivec
 ...

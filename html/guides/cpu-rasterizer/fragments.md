@@ -1,7 +1,7 @@
-With the edge functions, I have now access to all the points inside of a triangle but there is something missing. The color
-of the pixel. Until now I have assumed that every pixel has the same color. The color has not been part of each pixel but a general information of the entire object. But this is not how objects work in real life. I want to be able to interpolate the colors inside of the triangle based of the colors of the vertices.
+With the edge functions, we have now access to all the points inside of a triangle but there is something missing. The color
+of the pixel. Until now we have assumed that every pixel has the same color. The color has not been part of each pixel but a general information of the entire object. But this is not how objects work in real life. We want to be able to interpolate the colors inside of the triangle based of the colors of the vertices.
 
-I will first create a struct called a `Fragment`. A `Fragment` is almost the same as a pixel and it contains information of the coordinates in the screen, the color, the depth, and more. The name `Fragment` comes from OpenGL, this is how it is named there.
+We will first create a struct called a `Fragment`. A `Fragment` is almost the same as a pixel and it contains information of the coordinates in the screen, the color, the depth, and more. The name `Fragment` comes from OpenGL, this is how it is named there.
 
 ```cpp
 struct Fragment {
@@ -11,7 +11,7 @@ struct Fragment {
 };
 ```
 
-Now, I want to talk about a concept called [Barycentric Coordinates](https://en.wikipedia.org/wiki/Barycentric_coordinate_system) which we already touched in the previous section without mention it. This will allow us to interpolate each of the `Fragments` values.
+Now, we want to talk about a concept called [Barycentric Coordinates](https://en.wikipedia.org/wiki/Barycentric_coordinate_system) which we already touched in the previous section without mention it. This will allow us to interpolate each of the `Fragments` values.
 
 ### Barycentric Coordinates
 
@@ -43,7 +43,7 @@ for (int x = x0; x < x1; x++) {
 }
 ```
 
-With this coordinates I can interpolate the values of a `Fragment` and obtain a unique color for each of them given the weights inside the triangle. The following function takes a triangle and creates a new interpolated `Fragment`.
+With this coordinates we can interpolate the values of a `Fragment` and obtain a unique color for each of them given the weights inside the triangle. The following function takes a triangle and creates a new interpolated `Fragment`.
 
 ```cpp
 Fragment InterpolateTriangleFrament(Triangle triangle, float b0, float b1,
@@ -79,4 +79,4 @@ Fragment InterpolateTriangleFrament(Triangle triangle, float b0, float b1,
 }
 ```
 
-I also need to take into consideration the perspective to calculate correctly the interpolation.
+We also need to take into consideration the perspective to calculate correctly the interpolation.

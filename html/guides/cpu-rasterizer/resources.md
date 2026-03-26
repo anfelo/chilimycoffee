@@ -1,4 +1,4 @@
-This is a list of links of all the resources I used during this project.
+This is a list of links of all the resources we used during this project.
 
 ### Project Source Code
 

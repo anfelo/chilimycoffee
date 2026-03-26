@@ -1,6 +1,6 @@
-In a [previous section](/guides/cpu-rasterizer/drawing-lines), I explored how to draw a line between 2 vertices using the Bresenham Algorithm. I also implemented a [Scanline](/guides/cpu-rasterizer/filling-triangles) algorithm that fills a triangle's pixels with some specific color. But this methods get very slow when dealing with hundreds of thousands of pixels which could be the case for a higher resolution triangle.
+In a [previous section](/guides/cpu-rasterizer/drawing-lines), we explored how to draw a line between 2 vertices using the Bresenham Algorithm. We also implemented a [Scanline](/guides/cpu-rasterizer/filling-triangles) algorithm that fills a triangle's pixels with some specific color. But these methods get very slow when dealing with hundreds of thousands of pixels which could be the case with a higher-resolution triangle.
 
-In this article, I want to implement a faster algorithm to do the same task. This is a very clever solution described by
+In this article, we want to implement a faster algorithm to do the same task. This is a very clever solution described by
 [Juan Pineda - A Parallel Algorithm for Polygon Rasterization](https://www.cs.drexel.edu/~deb39/Classes/Papers/comp175-06-pineda.pdf).
 
 It uses something called edge functions to determine when a point/pixel is inside the area of a triangle.
@@ -19,16 +19,16 @@ E(x,y) = (x-X) dY- (y-Y) dX
 
 This function has an interesting property, all points to the left produce a negative value, the points to the right produce a positive value and the points on the line produce a Zero value.
 
-This is very useful because I can test a specific point against the three edge functions that represent a triangle and if all the results are positive or all the results are negative, I can be sure that the point is inside the triangle and I can draw the pixel.
+This is very useful because we can test a specific point against the three edge functions that represent a triangle and if all the results are positive or all the results are negative, we can be sure that the point is inside the triangle and we can draw the pixel.
 
 This alone is already a big performance improvement because we do not have to build the triangle edges to rasterize it. We just need to find a clever way to go over all the points that are inside the triangle only once.
 One way is to simply create a rectangle using the max x and y and min x and y values of the triangle. This ensures that all the points inside that rectangle area cover the triangle.
 
 <img src="https://fly.storage.tigris.dev/cmc-bucket/images/edge_function_scanline.png" alt="Diagram of the ways to scan line by line the area that contains a triangle" width="600" />
 
-The image presented above shows two different ways to iterate over the triangle. I will use left one here but maybe I will expand this article with some other techniques later on.
+The image presented above shows two different ways to iterate over the triangle. We will use the left one here but maybe we will expand this article with some other techniques later on.
 
-First, I need to implement the edge function:
+First, we need to implement the edge function:
 
 ```cpp
 float TriangleEdgeFunction(Vec3 a, Vec3 b, Vec2 p) {
@@ -36,7 +36,7 @@ float TriangleEdgeFunction(Vec3 a, Vec3 b, Vec2 p) {
 }
 ```
 
-The next step is to go over each of the triangles that compose my object and rasterize it using the edge function to check if the points are inside the triangle. First, I will create a `Triangle` struct that holds all the information of the triangle.
+The next step is to go over each of the triangles that compose our object and rasterize it using the edge function to check if the points are inside the triangle. First, we will create a `Triangle` struct that holds all the information of the triangle.
 
 ```cpp
 struct Triangle {
@@ -45,9 +45,9 @@ struct Triangle {
 };
 ```
 
-I will need the min and max values to scan the triangle as mentioned before.
+We will need the min and max values to scan the triangle as mentioned before.
 
-After performing the transformations of each of the triangle's vertices, I can create a triangle and add it to the triangles of this object.
+After performing the transformations of each of the triangle's vertices, we can create a triangle and add it to the triangles of this object.
 
 ```cpp
 std::vector<Triangle> triangles;
@@ -81,7 +81,7 @@ Triangle triangle = {
 triangles.push_back(triangle);
 ```
 
-Now, I just need to create a function called `Renderer_RasterizeTriangles` that runs the rasterization procedure.
+Now, we just need to create a function called `Renderer_RasterizeTriangles` that runs the rasterization procedure.
 
 ```cpp
 void Renderer_RasterizeTriangles(Renderer *r,
@@ -115,4 +115,4 @@ void Renderer_RasterizeTriangles(Renderer *r,
 }
 ```
 
-Notice that I use the area of the triangle to check which is the winding of the triangle. This is done to cover the cases when all points give a negative value on the edge function or all give a positive value.
+Notice that we use the area of the triangle to check which is the winding of the triangle. This is done to cover the cases when all points give a negative value on the edge function or all give a positive value.

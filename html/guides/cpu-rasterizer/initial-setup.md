@@ -1,15 +1,15 @@
-For this project I have chosen C++ (C with classes flavor) as the language just because I want
-to get more comfortable with this language but I could have gone with something different.
+For this project we have chosen C++ (C with classes flavor) as the language just because we want
+to get more comfortable with this language but we could have gone with something different.
 
-First thing first. I need a platform layer that allows me to render a window and gives me a buffer that is
+First things first. We need a platform layer that allows us to render a window and gives us a buffer that is
 used to render pixels on the window.
 
-I'm using MacOS and Clang++ to compile my code. But I will add a platform layer for both MacOS and Windows.
+We're using MacOS and Clang++ to compile our code. But we will add a platform layer for both MacOS and Windows.
 
 ### MacOS Platform Layer
 
-I wanted to keep this layer as simple as I'm not interested on this part right now. I just want to get started
-as fast as possible. I have a simple Objective-C file that creates a window and draws pixels with a tick function
+We wanted to keep this layer as simple as we're not interested on this part right now. We just want to get started
+as fast as possible. We have a simple Objective-C file that creates a window and draws pixels with a tick function
 that runs every frame.
 
 ```objectivec
@@ -127,12 +127,12 @@ int main() {
 
 The previous snippet creates a window using Objective-C and the Cocoa Framework.
 
-I don't have too much knowledge building MacOS applications but this should get me started.
-The code creates an 800x600 pixels window and has a tick function that I can use to render my
+We don't have too much knowledge building MacOS applications but this should get us started.
+The code creates an 800x600 pixels window and has a tick function that we can use to render our
 objects.
 
-Now I just need to compile and run the executable created. For this I have created a simple
-Makefile that allows me to run some make commands:
+Now we just need to compile and run the executable created. For this we have created a simple
+Makefile that allows us to run some make commands:
 
 ```bash
 APP_NAME = Rasterizer
@@ -157,9 +157,9 @@ clean:
 	rm -rf $(BUILD_DIR)
 ```
 
-When I run the `make` command, the executable named Rasterizer is added to the `./bin` folder. I can now just run in with `./bin/Rasterizer` and an empty window should appear.
+When we run the `make` command, the executable named Rasterizer is added to the `./bin` folder. We can now just run it with `./bin/Rasterizer` and an empty window should appear.
 
-Now that the platform layer is done I can move on to the core part of the project.
+Now that the platform layer is done we can move on to the core part of the project.
 
 ### Windows Platform Layer
 

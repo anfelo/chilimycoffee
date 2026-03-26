@@ -1,6 +1,6 @@
-Previously, I described a simple view matrix that is fixed in one position. But I would like to make this a bit more interesting by introducing the `Camera` struct.
+Previously, we described a simple view matrix that is fixed in one position. But we would like to make this a bit more interesting by introducing the `Camera` struct.
 
-The `Camera` is an entity that moves around the screen and can rotate in 3 axes to view the scene. For example, how far objects look like. I have taken this camera out of [LearnOpenGL](https://learnopengl.com/)
+The `Camera` is an entity that moves around the screen and can rotate in 3 axes to view the scene. For example, how far objects look like. We have taken this camera out of [LearnOpenGL](https://learnopengl.com/)
 
 ```cpp
 struct Camera {
@@ -20,7 +20,7 @@ struct Camera {
 };
 ```
 
-I should be able to control this camera with the keyboard and mouse. Finally, I want to be able to get the view matrix of the camera at any point. These are the functions of this camera:
+We should be able to control this camera with the keyboard and mouse. Finally, we want to be able to get the view matrix of the camera at any point. These are the functions of this camera:
 
 ```cpp
 Camera Camera_Create(Vec3 position, Vec3 up, float yaw, float pitch);
@@ -38,7 +38,7 @@ void Camera_ProcessMouseScroll(Camera *camera, float offsetY);
 void Camera_UpdateVectors(Camera *camera);
 ```
 
-I have also added some constants for some of the camera values:
+We have also added some constants for some of the camera values:
 
 ```cpp
 // Defines several possible options for camera movement. Used as abstraction to
@@ -53,7 +53,7 @@ const float SENSITIVITY = 0.1f;
 const float ZOOM = 45.0f;
 ```
 
-I need to add the camera to the renderer entity to be able to access it inside the renderer functions. In the future I could create a different struct called `Scene` that holds information of all the entities that will be renderer, the lights, and the camera.
+We need to add the camera to the renderer entity to be able to access it inside the renderer functions. In the future we could create a different struct called `Scene` that holds information of all the entities that will be renderer, the lights, and the camera.
 
 ```cpp
 struct Renderer {
@@ -70,7 +70,7 @@ float aspect = (float)r->width / r->height;
 Mat4 projection = Mat4_Perspective(DegToRadians(r->camera.zoom), aspect, 0.1f, 100.0f);
 ```
 
-Now I can use the `Camera_GetViewMatrix` function to get the view matrix and transform the object.
+Now we can use the `Camera_GetViewMatrix` function to get the view matrix and transform the object.
 
 Here is the entire implementation of the camera:
 
