@@ -1,6 +1,7 @@
 title = "CPU Graphics Rasterizer"
 slug = "cpu-rasterizer"
 description = "A CPU based graphics rasterizer software. Draws lines, triangles, quads, and cubes in a 3D scene. It has a simple flying camera that can be controlled with WASD and mouse."
+status = "published"
 created_at = 2026-01-03T05:45:00Z
 updated_at = 2026-01-03T05:45:00Z
 

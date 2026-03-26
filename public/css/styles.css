@@ -74,6 +74,30 @@ body {
 
 /* Guides List Page */
 
+.home-most-recent-section {
+  margin-top: 3.5rem;
+}
+
+.home-most-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.home-most-recent-item {
+  margin: 0;
+  padding: 0.8rem 1rem;
+}
+
+.home-most-recent-item a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-most-recent-item a:hover {
+  text-decoration: underline;
+}
+
 .guides-list-header {
   display: flex;
   justify-content: flex-end;

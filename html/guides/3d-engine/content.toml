@@ -1,6 +1,7 @@
 title = "3D Renderer"
 slug = "3d-engine"
 description = "OpenGL 3D Renderer. Draws quads, and more complex meshes. This project also explores more complex topics like framebuffers, depth testing, stencil testing, and instancing."
+status = "published"
 created_at = 2026-02-02T06:44:00Z
 updated_at = 2026-02-02T05:44:00Z
 
@@ -10,7 +11,6 @@ chapters = [
     { title = "Renderer", slug = "renderer" },
     { title = "Model Loader", slug = "model-loader" },
     { title = "Advanced Topics", slug = "advanced-topics" },
-    { title = "Next Steps", slug = "next-steps" },
 ]
 
 chapter_parts = [

@@ -26,5 +26,18 @@ chilimycoffee | home
         from scratch to how to build cool electronics projects.
         I will go step by step building each project and explaning some of the concepts.
     </p>
+
+    <section class="home-most-recent-section">
+        <h3>Most Recent</h3>
+        <div class="home-most-recent-list">
+            {{range $i, $guide := .Guides}}
+                <article class="home-most-recent-item">
+                    <a href="/guides/{{$guide.Slug}}">{{$guide.Title}}</a>
+                </article>
+            {{else}}
+                <article class="home-most-recent-item">No published guides yet.</article>
+            {{end}}
+        </div>
+    </section>
 </main>
 {{end}}

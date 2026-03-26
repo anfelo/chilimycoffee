@@ -10,6 +10,9 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"sort"
+	"strings"
+	"time"
 
 	"github.com/BurntSushi/toml"
 	"github.com/gomarkdown/markdown"
@@ -75,6 +78,11 @@ func main() {
 }
 
 func Home(c echo.Context) error {
+	type HomeData struct {
+		FlashMessages []interface{}
+		Guides        []GuideConfig
+	}
+
 	sess, err := session.Get("session", c)
 	if err != nil {
 		return err
@@ -85,8 +93,18 @@ func Home(c echo.Context) error {
 	// 	return c.Redirect(http.StatusFound, "/login")
 	// }
 
-	data := make(map[string]interface{})
-	data["FlashMessages"] = sess.Flashes("flash")
+	guides, err := loadGuides()
+	if err != nil {
+		log.Println(err)
+		return err
+	}
+
+	published := publishedGuides(guides)
+
+	data := HomeData{
+		FlashMessages: sess.Flashes("flash"),
+		Guides:        published,
+	}
 	sess.Save(c.Request(), c.Response())
 
 	return c.Render(http.StatusOK, "home", data)
@@ -107,8 +125,66 @@ type GuideConfig struct {
 	Title        string              `toml:"title"`
 	Slug         string              `toml:"slug"`
 	Description  string              `toml:"description"`
+	Status       string              `toml:"status"`
+	CreatedAt    time.Time           `toml:"created_at"`
+	UpdatedAt    time.Time           `toml:"updated_at"`
 	Chapters     []ChapterConfig     `toml:"chapters"`
 	ChapterParts []ChapterPartConfig `toml:"chapter_parts"`
+}
+
+func loadGuides() ([]GuideConfig, error) {
+	guidesFiles, err := filepath.Glob("html/guides/*/content.toml")
+	if err != nil {
+		return nil, err
+	}
+
+	guidesConf := make([]GuideConfig, 0, len(guidesFiles))
+	for _, guideFile := range guidesFiles {
+		var guideConf GuideConfig
+		_, err := toml.DecodeFile(guideFile, &guideConf)
+		if err != nil {
+			return nil, err
+		}
+
+		guidesConf = append(guidesConf, guideConf)
+	}
+
+	return guidesConf, nil
+}
+
+func publishedGuides(guides []GuideConfig) []GuideConfig {
+	published := make([]GuideConfig, 0, len(guides))
+	for _, guide := range guides {
+		if strings.EqualFold(guide.Status, "published") {
+			published = append(published, guide)
+		}
+	}
+
+	sort.SliceStable(published, func(i, j int) bool {
+		iTime := published[i].UpdatedAt
+		jTime := published[j].UpdatedAt
+
+		if iTime.IsZero() {
+			iTime = published[i].CreatedAt
+		}
+		if jTime.IsZero() {
+			jTime = published[j].CreatedAt
+		}
+
+		if iTime.IsZero() && jTime.IsZero() {
+			return published[i].Title < published[j].Title
+		}
+		if iTime.IsZero() {
+			return false
+		}
+		if jTime.IsZero() {
+			return true
+		}
+
+		return iTime.After(jTime)
+	})
+
+	return published
 }
 
 func GuidesList(c echo.Context) error {
@@ -117,27 +193,17 @@ func GuidesList(c echo.Context) error {
 		Total  int
 	}
 
-	guidesFiles, err := filepath.Glob("html/guides/*/content.toml")
+	guidesConf, err := loadGuides()
 	if err != nil {
-		log.Fatal(err)
+		log.Println(err)
 		return err
 	}
 
-	guidesConf := []GuideConfig{}
-	for _, guideFile := range guidesFiles {
-		var guideConf GuideConfig
-		_, err := toml.DecodeFile(guideFile, &guideConf)
-		if err != nil {
-			log.Fatal(err)
-			return err
-		}
-
-		guidesConf = append(guidesConf, guideConf)
-	}
+	published := publishedGuides(guidesConf)
 
 	return c.Render(http.StatusOK, "guides-list", GuidesListData{
-		Guides: guidesConf,
-		Total:  len(guidesConf),
+		Guides: published,
+		Total:  len(published),
 	})
 }
 
