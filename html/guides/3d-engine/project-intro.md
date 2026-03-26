@@ -1,6 +1,6 @@
-This project expands on the topics covered by my [CPU Rasterizer](/guides/cpu-rasterizer) project. It is also part of my Graphics Programming self-taught master program where I learn all the basics on computer graphics.
+This project expands on the topics covered by our [CPU Rasterizer](/guides/cpu-rasterizer) project. It is also part of our Graphics Programming self-taught master program where we learn all the basics on computer graphics.
 
-In this project I move to my first Graphics API library to use the GPU for rendering. I use OpenGL for this project because is easier for beginners and there are many resources to get started with it. The engine that I'm building can render different types of primitives and more complex 3d models. I also cover basic shading and texture loading.
+In this project we move to our first Graphics API library to use the GPU for rendering. We use OpenGL for this project because it is easier for beginners and there are many resources to get started with it. The engine that we're building can render different types of primitives and more complex 3d models. We also cover basic shading and texture loading.
 
 ## Objective
 

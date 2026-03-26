@@ -39,9 +39,5 @@ chapter_parts = [
     { title = "Face Culling", slug = "face-culling", chapter = "Advanced Topics" },
     { title = "Blending", slug = "blending", chapter = "Advanced Topics" },
     { title = "Framebuffer & Postprocessing", slug = "framebuffer-postprocessing", chapter = "Advanced Topics" },
-    { title = "Cubemaps & Skybox", slug = "cubemaps-skybox", chapter = "Advanced Topics" },
     { title = "Instance Rendering", slug = "instance-rendering", chapter = "Advanced Topics" },
-
-    # Next Steps
-    { title = "What is next?", slug = "now-what", chapter = "Next Steps" },
 ]

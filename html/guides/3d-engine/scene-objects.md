@@ -1,11 +1,11 @@
-Before starting to draw things, I want to define a couple more structures that will
-make the code a bit more organized. I want to define a container for any type of object
-that will be drawn into the screen. Additionally, I want to also define a "Scene" where
+Before starting to draw things, we want to define a couple more structures that will
+make the code a bit more organized. We want to define a container for any type of object
+that will be drawn into the screen. Additionally, we want to also define a "Scene" where
 all the objects will be positioned.
 
 ### The Entity
 
-The `entity` will be any type of object that I would like to draw. Here I define 3 different variants
+The `entity` will be any type of object that we would like to draw. Here we define 3 different variants
 of `entity`, a Triangle, a Rectangle (a.k.a Quad), and a Cube. They all have a 3d position, scale, rotation,
 and color.
 
@@ -33,7 +33,7 @@ struct entity {
 
 ### The Scene
 
-All the entities will be contained in this `scene` struct. What I want to achieve with this
+All the entities will be contained in this `scene` struct. What we want to achieve with this
 at the end is to perform 1 draw call with the scene and the renderer will know how to draw
 the different objects that belong to the Scene.
 
@@ -57,8 +57,8 @@ void Scene_AddEntity(scene &Scene, entity &Entity);
 
 ### Drawing the Scene
 
-I will add a new method to the `renderer` to draw the scene. For now it will be empty but I will
-implement it as I progress in this series.
+We will add a new method to the `renderer` to draw the scene. For now it will be empty but we will
+implement it as we progress in this series.
 
 In `renderer.h`:
 
@@ -76,7 +76,7 @@ void Renderer_DrawScene(const renderer &Renderer, const scene &Scene) {
 
 ### Creating the Scene
 
-Now, in `main.cpp` I can create a `scene` and add entities to it.
+Now, in `main.cpp` we can create a `scene` and add entities to it.
 
 ```cpp
 int main() {
@@ -103,4 +103,4 @@ int main() {
 }
 ```
 
-I'm ready to start drawing things on the screen!
+We're ready to start drawing things on the screen!

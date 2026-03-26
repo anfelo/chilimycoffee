@@ -1,4 +1,4 @@
-I like to keep all the rendering logic together in one place. For this I have the `renderer` struct which is
+We like to keep all the rendering logic together in one place. For this we have the `renderer` struct which is
 in charge of setting up the shader programs and then use them for rendering a scene.
 
 ### Renderer
@@ -32,11 +32,11 @@ void Renderer_ClearBackground(float R, float G, float B, float Alpha);
 #endif
 ```
 
-Here I have defined the renderer struct that will hold all the shader programs that we will need.
+Here we have defined the renderer struct that will hold all the shader programs that we will need.
 It can also be used for drawing anything from the scene and setting up the lights of the scene, but
-I will add those things later when we need them.
+We will add those things later when we need them.
 
-In the main.cpp now I can use this to create an instance of the renderer.
+In the main.cpp now we can use this to create an instance of the renderer.
 
 ```cpp
 #include "renderer.h"
@@ -149,7 +149,7 @@ std::string GetFileContents(const char *Filename) {
 
 The `Renderer_Create` function is the initial function that sets all the shader program info.
 Then the `Renderer_CreateShaderProgram` creates the default shader program of the renderer. For this function
-I need to provide a vertex and a fragment shader which are the minimum requirements from OpenGL to have
+We need to provide a vertex and a fragment shader which are the minimum requirements from OpenGL to have
 a complete rendering pipeline.
 
 The `Renderer_ClearBackground` function, clears the entire color buffer which is the buffer that
@@ -158,10 +158,10 @@ gets renderer at the end of the frame.
 ### The Shaders
 
 Shaders are small programs that run on the GPU in different stages of the graphics pipeline.
-With this programs I can convert vertices into fully colored shapes and geometry. I can also
-add lights to the objects and other cool effects that I will cover later on this series.
+With this programs we can convert vertices into fully colored shapes and geometry. We can also
+add lights to the objects and other cool effects that we will cover later on this series.
 
-For more information on how shaders work, I recommend reading this chapter of the [LearnOpenGL](https://learnopengl.com/Getting-started/Hello-Triangle) online book.
+For more information on how shaders work, we recommend reading this chapter of the [LearnOpenGL](https://learnopengl.com/Getting-started/Hello-Triangle) online book.
 
 Here is the code of the shaders. First the vertex shader:
 
@@ -205,4 +205,4 @@ void main() {
 }
 ```
 
-I will be expanding this ones in the next sections.
+We will be expanding these in the next sections.

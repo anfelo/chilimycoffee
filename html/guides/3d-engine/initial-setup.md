@@ -1,8 +1,8 @@
-Before I even start drawing a need a window where I can place my pixels. For this project I have chosen [GLFW](https://www.glfw.org/) which is a cross-platform library specially made for OpenGL and Vulkan development. It provides an API for creating windows, and allows me to also listen to input and events. I also need a library that loads all the OpenGL functions dynamically. For this I use [GLAD](https://github.com/Dav1dde/glad).
+Before we even start drawing, we need a window where we can place our pixels. For this project we have chosen [GLFW](https://www.glfw.org/) which is a cross-platform library specially made for OpenGL and Vulkan development. It provides an API for creating windows, and allows us to also listen to input and events. We also need a library that loads all the OpenGL functions dynamically. For this we use [GLAD](https://github.com/Dav1dde/glad).
 
 ### Window Context
 
-This will be my entry point of the engine and I'll try to keep it as simple as possible. The main objective here is to create a window using GLFW and listen to input events, then I want to enter the "Render Loop" where I plan to call into the renderer to do all the draw calls needed. The `main.cpp` file looks like this:
+This will be our entry point of the engine and we'll try to keep it as simple as possible. The main objective here is to create a window using GLFW and listen to input events, then we want to enter the "Render Loop" where we plan to call into the renderer to do all the draw calls needed. The `main.cpp` file looks like this:
 
 ```cpp
 #include <glad/glad.h>
@@ -136,15 +136,15 @@ void MouseScrollCallback(GLFWwindow *Window, double OffsetX, double OffsetY) {
 }
 ```
 
-I first initialize GLFW and told it what version of OpenGL I plan to use (3.3 in this case). I also registered some event handlers that I will use later to handle input events. Then I use GLAD to load all the definitions for the OpenGL functions.
+We first initialize GLFW and told it what version of OpenGL we plan to use (3.3 in this case). We also registered some event handlers that we will use later to handle input events. Then we use GLAD to load all the definitions for the OpenGL functions.
 
 ### Render Loop
 
-Once I have everything initialized, I enter the "Render Loop". The Render Loop is just an infinite loop that runs until the program is exited. The objective here is to process input events, advance the state of the renderer (updating any animation), draw objects to a framebuffer and finally swap the backbuffer (where we just draw) with the main window buffer.
+Once we have everything initialized, we enter the "Render Loop". The Render Loop is just an infinite loop that runs until the program is exited. The objective here is to process input events, advance the state of the renderer (updating any animation), draw objects to a framebuffer and finally swap the backbuffer (where we just draw) with the main window buffer.
 
 ### Context struct
 
-The context struct is a container for window related stuff plus some other data like the frame time and mouse state. I'm not super convinced about this struct yet as it is a bit random. But for now I will keep that data together to make is easy to access.
+The context struct is a container for window related stuff plus some other data like the frame time and mouse state. We're not super convinced about this struct yet as it is a bit random. But for now we will keep that data together to make it easy to access.
 
 ```cpp
 #ifndef CONTEXT_H_
@@ -172,8 +172,8 @@ struct context {
 
 ### Compiling
 
-Now I just need to compile and run the executable created. For this I have created a simple
-Makefile that allows me to run some make commands:
+Now we just need to compile and run the executable created. For this we have created a simple
+Makefile that allows us to run some make commands:
 
 ```bash
 APP_NAME = 3DEngine
@@ -209,6 +209,6 @@ clean:
 	rm -rf $(BUILD_DIR)
 ```
 
-When I run the `make` command, the executable named 3DEngine is added to the `./bin` folder. I can now just run in with `./bin/3DEngine` and an empty window should appear.
+When we run the `make` command, the executable named 3DEngine is added to the `./bin` folder. We can now run it with `./bin/3DEngine` and an empty window should appear.
 
-Now that I have a window, I can start with the core topics of this engine project.
+Now that we have a window, we can start with the core topics of this engine project.
