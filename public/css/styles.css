@@ -338,6 +338,9 @@ main aside nav ul li a {
 /* Footer */
 
 .footer-divider {
+  display: block;
+  width: 100%;
+  height: auto;
   margin-top: 4rem;
 }
 
