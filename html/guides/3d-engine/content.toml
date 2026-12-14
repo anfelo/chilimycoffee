@@ -11,6 +11,7 @@ chapters = [
     { title = "Renderer", slug = "renderer" },
     { title = "Model Loader", slug = "model-loader" },
     { title = "Advanced Topics", slug = "advanced-topics" },
+    { title = "Advanced Lighting", slug = "advanced-lighting" },
 ]
 
 chapter_parts = [
@@ -40,4 +41,12 @@ chapter_parts = [
     { title = "Blending", slug = "blending", chapter = "Advanced Topics" },
     { title = "Framebuffer & Postprocessing", slug = "framebuffer-postprocessing", chapter = "Advanced Topics" },
     { title = "Instance Rendering", slug = "instance-rendering", chapter = "Advanced Topics" },
+
+    # Advanced Lighting
+    { title = "Other Lighting Models", slug = "other-lighting-models", chapter = "Advanced Lighting" },
+    { title = "Gamma Correction", slug = "gamma-correction", chapter = "Advanced Lighting" },
+    { title = "Shadows", slug = "shadows", chapter = "Advanced Lighting" },
+    { title = "Normal Mapping", slug = "normal-mapping", chapter = "Advanced Lighting" },
+    { title = "HDR", slug = "hdr", chapter = "Advanced Lighting" },
+    { title = "Bloom", slug = "bloom", chapter = "Advanced Lighting" },
 ]

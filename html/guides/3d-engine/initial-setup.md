@@ -1,4 +1,4 @@
-Before we even start drawing, we need a window where we can place our pixels. For this project we have chosen [GLFW](https://www.glfw.org/) which is a cross-platform library specially made for OpenGL and Vulkan development. It provides an API for creating windows, and allows us to also listen to input and events. We also need a library that loads all the OpenGL functions dynamically. For this we use [GLAD](https://github.com/Dav1dde/glad).
+Before we even start drawing, we need a window where we can place our pixels. For this project we have chosen [GLFW](https://www.glfw.org/) which is a cross-platform library specially made for OpenGL and Vulkan development. It provides an API for creating windows, and allows us to also listen to input and events. We also need a library that loads all the OpenGL functions dynamically. For this we use [GLAD](https://github.com/Dav2dde/glad).
 
 ### Window Context
 

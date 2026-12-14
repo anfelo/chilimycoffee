@@ -1,0 +1,30 @@
+title = "Post-Processing"
+slug = "post-processing"
+description = "Explore post-processing in Odin and Vulkan: render targets, HDR tone mapping, bloom, SSAO, depth of field, atmospheric fog, and screen transitions."
+status = "published"
+created_at = 2026-10-10T06:44:00Z
+updated_at = 2026-10-10T05:44:00Z
+
+chapters = [
+    { title = "Introduction", slug = "intro" },
+    { title = "Foundations", slug = "foundations" },
+    { title = "Techniques", slug = "techniques" },
+]
+
+chapter_parts = [
+    # Introduction
+    { title = "Project Introduction", slug = "project-intro", chapter = "Introduction" },
+    { title = "Resources", slug = "resources", chapter = "Introduction" },
+    { title = "Initial Setup", slug = "initial-setup", chapter = "Introduction" },
+
+    # Foundations
+    { title = "What Is Post-Processing?", slug = "overview", chapter = "Foundations" },
+
+    # Techniques
+    { title = "HDR, Exposure & Tone Mapping", slug = "hdr-tone-mapping", chapter = "Techniques" },
+    { title = "Bloom", slug = "bloom", chapter = "Techniques" },
+    { title = "Screen-Space Ambient Occlusion", slug = "ssao", chapter = "Techniques" },
+    { title = "Depth of Field", slug = "depth-of-field", chapter = "Techniques" },
+    { title = "Atmospheric Fog", slug = "atmospheric-fog", chapter = "Techniques" },
+    { title = "Screen Transitions", slug = "screen-transitions", chapter = "Techniques" },
+]
