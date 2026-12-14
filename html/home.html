@@ -31,11 +31,18 @@ chilimycoffee | home
         <h3>Most Recent</h3>
         <div class="home-most-recent-list">
             {{range $i, $guide := .Guides}}
-                <article class="home-most-recent-item">
-                    <a href="/guides/{{$guide.Slug}}">{{$guide.Title}}</a>
+                <article class="guide-card">
+                    <h5>{{$guide.Title}}</h5>
+                    {{if not $guide.UpdatedAt.IsZero}}
+                    <small class="guide-card-date">Updated {{$guide.UpdatedAt.Format "Jan 2, 2006"}}</small>
+                    {{end}}
+                    <p>
+                        <small>{{$guide.Description}}</small>
+                    </p>
+                    <a class="guide-card-action" href="/guides/{{$guide.Slug}}">Read more</a>
                 </article>
             {{else}}
-                <article class="home-most-recent-item">No published guides yet.</article>
+                <article>No published guides yet.</article>
             {{end}}
         </div>
     </section>

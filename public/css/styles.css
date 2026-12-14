@@ -79,23 +79,27 @@ body {
 }
 
 .home-most-recent-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
-.home-most-recent-item {
+@media (min-width: 640px) {
+  .home-most-recent-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.home-most-recent-list .guide-card {
   margin: 0;
-  padding: 0.8rem 1rem;
 }
 
-.home-most-recent-item a {
-  font-weight: 600;
-  text-decoration: none;
+.guide-card h5 {
+  margin-bottom: 0;
 }
 
-.home-most-recent-item a:hover {
-  text-decoration: underline;
+.guide-card-date {
+  color: var(--pico-muted-color);
 }
 
 .guides-list-header {
